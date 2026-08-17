@@ -1,0 +1,171 @@
+/* ==========================================================================
+   GLOBAL TYPOGRAPHY CONSISTENCY SYSTEM
+   This file ensures all pages share the same base font sizes and line heights.
+   ========================================================================== */
+
+:root {
+    /* 
+       Fixed Font Size Scale 
+       Based on a 16px root size
+    */
+    --size-h1: 56px;    /* 56px - Used for main page titles */
+    --size-h2: 40px;    /* 40px - Used for section headings */
+    --size-h3: 28px;   /* 28px - Used for card and subsection titles */
+    --size-h4: 20px;   /* 20px - Used for small headings */
+    --size-p: 18px;   /* 18px - Used for standard paragraph text */
+    --size-small: 14px;/* 14px - Used for fine print and labels */
+    --size-eyebrow: 12px;
+    --size-subheading: 20px;
+
+    /* Consistent Line Heights */
+    --lh-display: 1.08;       /* Large hero/display text */
+    --lh-heading: 1.18;       /* Section and card headings */
+    --lh-subheading: 1.35;    /* Lead and supporting text */
+    --lh-p: 1.6;              /* Body copy */
+    --cta-radius: 999px;
+}
+
+/* Base Element Styles - Applies automatically to standard tags */
+h1 { font-size: var(--size-h1); line-height: var(--lh-display); margin-bottom: 0.5em; font-weight: 800; }
+h2 { font-size: var(--size-h2); line-height: var(--lh-heading); margin-bottom: 0.5em; font-weight: 700; }
+h3 { font-size: var(--size-h3); line-height: var(--lh-heading); margin-bottom: 0.5em; font-weight: 700; }
+h4 { font-size: var(--size-h4); line-height: var(--lh-heading); margin-bottom: 0.5em; font-weight: 600; }
+p  { font-size: var(--size-p);  line-height: var(--lh-p);       margin-bottom: 1em;   font-weight: 400; }
+small { font-size: var(--size-small); line-height: var(--lh-p); }
+
+/* Utility Classes - Use these if you want to force the size on a different element */
+.type-h1 { font-size: var(--size-h1) !important; line-height: var(--lh-display) !important; }
+.type-h2 { font-size: var(--size-h2) !important; line-height: var(--lh-heading) !important; }
+.type-h3 { font-size: var(--size-h3) !important; line-height: var(--lh-heading) !important; }
+.type-h4 { font-size: var(--size-h4) !important; line-height: var(--lh-heading) !important; }
+.type-p  { font-size: var(--size-p) !important;  line-height: var(--lh-p) !important; }
+
+/* Global UI consistency */
+:where(
+    .eyebrow,
+    .label-mono,
+    .k-eyebrow,
+    .k-footer-sub,
+    .footer-label,
+    .award-tag,
+    .card-number,
+    .ind-num,
+    .loc-id,
+    .meta,
+    .btn-label
+) {
+    font-size: var(--size-eyebrow) !important;
+    line-height: 1.2 !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+:where(
+    .hero-sub,
+    .hero-desc,
+    .sub-text,
+    .sub-description,
+    .subtitle,
+    .k-hero-caption,
+    .footer-mission,
+    .info-card p
+) {
+    font-size: var(--size-subheading) !important;
+    line-height: var(--lh-subheading) !important;
+}
+
+:where(
+    .hero-title,
+    .reveal-text,
+    .cta-huge,
+    .cta-large-text,
+    .massive-title,
+    .k-title,
+    .display-title,
+    .display-title-sm,
+    .reveal-text,
+    .k-dog-hero h2
+) {
+    line-height: var(--lh-display) !important;
+}
+
+:where(
+    .main-title,
+    .sec-title,
+    .trust-title,
+    .section-intro h2,
+    .cta-title,
+    .k-footer-text,
+    .card-inner h2,
+    .service-card h3,
+    .truth-card h3,
+    .industry-info h3,
+    .acc-title,
+    .job-card h3,
+    .k-content-box h2,
+    .cap-card h4,
+    .sidebar-intro h2,
+    .loc-card h3
+) {
+    line-height: var(--lh-heading) !important;
+}
+
+:where(
+    .sub-statement,
+    .lead-text,
+    .mid-text,
+    .huge-quote,
+    .insight-title,
+    .manifesto-text,
+    .k-footer-text
+) {
+    line-height: var(--lh-subheading) !important;
+}
+
+:where(
+    .main-title,
+    .sub-statement,
+    .lead-text,
+    .mid-text,
+    .huge-quote,
+    .insight-title
+) {
+    text-wrap: balance;
+}
+
+:where(
+    p,
+    .card-inner p,
+    .service-card p,
+    .industry-info p,
+    .diff-item p,
+    .loc-details p,
+    .footer-link-list a
+) {
+    line-height: var(--lh-p) !important;
+}
+
+:where(
+    a[class*="btn"],
+    button[class*="btn"],
+    .btn,
+    .btn-main,
+    .btn-magnetic,
+    .btn-service,
+    .k-btn
+) {
+    border-radius: var(--cta-radius) !important;
+}
+
+/* Mobile scaling for consistency across all screens */
+@media (max-width: 768px) {
+    :root {
+        --size-h1: 40px;  /* 40px */
+        --size-h2: 32px;    /* 32px */
+        --size-h3: 24px;  /* 24px */
+        --size-h4: 18.4px; /* 18.4px */
+        --size-p: 16px;     /* 16px */
+        --size-subheading: 16px;
+    }
+}

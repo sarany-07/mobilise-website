@@ -1,0 +1,304 @@
+<style>
+    :root {
+        --teal: #0A919B;
+        --nav-text: rgba(0, 0, 0, 0.7); /* Deep grey for visibility on light */
+    }
+
+    .arch-nav {
+        position: fixed;
+        top: 25px;
+        left: 0;
+        width: 100%;
+        z-index: 10000;
+        transition: all 0.4s ease;
+    }
+
+    .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* THE BAR: Thin border + Frosted Glass */
+    .nav-bar {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.6); /* Increased opacity for better home page contrast */
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 8px 8px 8px 35px;
+        border-radius: 100px;
+        /* Ultra-thin architectural border */
+        border: 1px solid rgba(0, 0, 0, 0.05); 
+        gap: 50px;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    }
+
+    /* LOGO: Expanded and Crisp */
+    .logo-wrap img {
+        height: 24px; /* Scaled up for better presence */
+        width: auto;
+        display: block;
+        /* We remove mix-blend and use a filter that works on light blue/white */
+        filter: brightness(0); /* Forces logo to black for clear visibility */
+        opacity: 0.8;
+        transition: all 0.3s ease;
+    }
+
+    /* NAV LINKS */
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-menu a {
+        text-decoration: none;
+        color: var(--nav-text); 
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        transition: 0.3s ease;
+    }
+
+    .nav-menu a:hover, 
+    .nav-menu a.active {
+        color: var(--teal) !important;
+        opacity: 1;
+    }
+
+    /* THE BUTTON: Solid Architectural Black */
+    .nav-action a {
+        text-decoration: none;
+        background: #000000;
+        color: #DDDBDD;
+        padding: 14px 32px;
+        border-radius: 100px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        display: block;
+        transition: all 0.3s ease;
+    }
+
+    .nav-action a:hover {
+        background: var(--teal);
+        transform: translateY(-1px);
+    }
+
+    /* DARK SECTION OVERRIDE: Using a class we trigger with JS */
+    .on-dark .nav-bar {
+        background: rgba(0, 0, 0, 0.2);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+    .on-dark .logo-wrap img { filter: brightness(0) invert(1); }
+    .on-dark .nav-menu a { color: rgba(255, 255, 255, 0.7); }
+
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        z-index: 10001; /* Above overlay */
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background-color: var(--nav-text);
+        margin: 5px 0;
+        transition: all 0.3s ease;
+    }
+
+    .on-dark .menu-toggle span {
+        background-color: #DDDBDD;
+    }
+
+    .mobile-nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .mobile-nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobile-nav-content {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .mobile-nav-content a {
+        text-decoration: none;
+        color: #000;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+    }
+
+    .mobile-nav-content a:hover {
+        color: var(--teal);
+    }
+
+    .mobile-nav-content a.mobile-contact-btn {
+        margin-top: 20px;
+        background: #000;
+        color: #DDDBDD;
+        padding: 15px 40px;
+        border-radius: 100px;
+        font-size: 14px;
+        font-weight: 800;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-nav-content a.mobile-contact-btn:hover {
+        background: var(--teal);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background-color: #000 !important;
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        transform: translateY(-7px) rotate(-45deg);
+        background-color: #000 !important;
+    }
+
+    @media (max-width: 900px) {
+        .nav-menu { display: none; }
+        .nav-action { display: none; }
+        .menu-toggle { display: block; }
+        .nav-bar { justify-content: space-between; width: 100%; padding: 12px 20px; gap: 0; }
+        .logo-wrap img { height: 20px; }
+    }
+</style>
+
+<nav class="arch-nav" id="archNav">
+    <div class="nav-container">
+        <div class="nav-bar">
+            <div class="logo-wrap">
+                <a href="__BASE__">
+                    <img src="__BASE__images/logo.webp" alt="MOBILISE">
+                </a>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="__BASE__Services/">Services</a></li>
+                <li><a href="__BASE__About_us/">About</a></li>
+                <li><a href="__BASE__inside/">Inside</a></li>
+                <li><a href="__BASE__blog/all/">Blogs</a></li>
+                <li><a href="__BASE__careers/">Careers</a></li>
+            </ul>
+
+            <div class="nav-action">
+                <a href="__BASE__contact/">Contact Us</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <div class="mobile-nav-content">
+        <a href="__BASE__Services/">Services</a>
+        <a href="__BASE__About_us/">About</a>
+        <a href="__BASE__inside/">Inside</a>
+        <a href="__BASE__blog/all/">Blogs</a>
+        <a href="__BASE__careers/">Careers</a>
+        <a href="__BASE__contact/" class="mobile-contact-btn">Contact Us</a>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const nav = document.getElementById('archNav');
+        
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            
+            // Handle Scroll Animation
+            if(scrollPos > 50) {
+                nav.style.top = "15px";
+            } else {
+                nav.style.top = "25px";
+            }
+
+            // SMART COLOR FLIP: 
+            // Detects if the section under the nav is dark or light
+            const el = document.elementFromPoint(window.innerWidth / 2, 50);
+            if (el) {
+                const bg = window.getComputedStyle(el).backgroundColor;
+                const rgb = bg.match(/\d+/g);
+                if (rgb) {
+                    const brightness = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000;
+                    // If background is dark (brightness < 125), add 'on-dark' class
+                    nav.classList.toggle('on-dark', brightness < 125);
+                }
+            }
+        }, { passive: true });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-content a');
+
+        if(mobileMenuBtn && mobileNavOverlay) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuBtn.classList.toggle('active');
+                mobileNavOverlay.classList.toggle('active');
+                if (mobileNavOverlay.classList.contains('active')) {
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // Close menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuBtn.classList.remove('active');
+                    mobileNavOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    })();
+</script>

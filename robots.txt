@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /contact/option2/
+Disallow: /inside/ht.html
+
+Sitemap: https://mobilise.agency/sitemap.xml
+

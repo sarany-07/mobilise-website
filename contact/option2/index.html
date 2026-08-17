@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MOBILISE</title>
+    <link rel="icon" type="image/png" href="https://mobilise.agency/images/favicon.png">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://mobilise.agency/contact/">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar-placeholder" data-path="../../nav.html"></div>
+    <main class="contact-wrapper">
+        <div class="main-card">
+            <section class="info-panel">
+                <div class="info-content">
+                    <h1 class="main-heading">Let’s kickstart your growth.</h1>
+                    <h2 class="sub-label">What to expect</h2>
+                    
+                    <ul class="expect-list">
+                        <li class="expect-item">
+                            <span class="step-num">01</span>
+                            <p>An insightful evaluation of your goals and objectives.</p>
+                        </li>
+                        <li class="expect-item">
+                            <span class="step-num">02</span>
+                            <p>An overview of our capabilities – from strategy to demand generation, creative, and production.</p>
+                        </li>
+                        <li class="expect-item">
+                            <span class="step-num">03</span>
+                            <p>A peek into the customized processes built specifically for your requirements.</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <section class="form-panel">
+                <form id="mobiliseContact" class="contact-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="e.g. Alex Rivera" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Work Email</label>
+                            <input type="email" id="email" placeholder="alex@company.com" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="message">How can we help?</label>
+                            <textarea id="message" placeholder="Tell us about your objectives..." rows="5" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="policy-container">
+                        <label class="custom-cb">
+                            <input type="checkbox" required>
+                            <span class="checkmark"></span>
+                            <p>By submitting this form, you agree to the collection, storage, and use of the submitted information in accordance with our privacy policy.</p>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="subBtn">
+                        Submit Request
+                    </button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder" data-path="../../footer.html"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

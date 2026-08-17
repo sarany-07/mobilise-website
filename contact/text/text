@@ -1,0 +1,20 @@
+Based on a standard 16px root size (16px = 16px)
+
+Heading 1 (H1): 56px (56px), Font-weight: 800 (Extra Bold)
+Heading 2 (H2): 40px (40px), Font-weight: 700 (Bold)
+Heading 3 (H3): 28px (28px), Font-weight: 700 (Bold)
+Heading 4 (H4): 20px (20px), Font-weight: 600 (Semi-Bold)
+Paragraph (P): 18px (18px), Font-weight: 400 (Normal)
+
+Small Text (small): 14px (14px)
+
+Line Heights
+Headings (H1-H4): 1.2 (Keeps large text block titles tight and readable)
+Paragraphs (P): 1.6 (Gives body copy enough breathing room)
+Mobile View Scaling (Under 768px Width)
+I added a media query inside the global file so the font sizes gracefully reduce on mobile phones to prevent horizontal scrolling:
+H1: 40px (40px)
+H2: 32px (32px)
+H3: 24px (24px)
+H4: 18.4px (18.4px)
+Paragraph: 16px (16px)

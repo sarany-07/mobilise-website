@@ -1,0 +1,7 @@
+# MOBILISE website error handling
+# Route every missing URL (for example /new) to the branded 404 page.
+ErrorDocument 404 /404.html
+
+# Use the main homepage as the default directory document.
+DirectoryIndex index.html
+

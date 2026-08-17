@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found | MOBILISE</title>
+    <meta name="description" content="The requested page could not be found. Return to the MOBILISE homepage.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0A919B">
+    <meta http-equiv="refresh" content="5;url=https://mobilise.agency/">
+    <link rel="icon" type="image/png" href="https://mobilise.agency/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --teal: #0A919B;
+            --dark-teal: #12474C;
+            --black: #171717;
+            --white: #ffffff;
+            --soft-gray: #DDDBDD;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+        }
+
+        .error-page {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 80px 8%;
+            text-align: center;
+            isolation: isolate;
+        }
+
+        .error-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 25% 20%, rgba(10, 145, 155, 0.22), transparent 34%),
+                radial-gradient(circle at 80% 75%, rgba(18, 71, 76, 0.45), transparent 38%),
+                var(--black);
+        }
+
+        .error-page::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0.16;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(circle at center, #000, transparent 75%);
+        }
+
+        .error-content {
+            width: min(100%, 900px);
+        }
+
+        .error-label {
+            display: block;
+            margin-bottom: 22px;
+            color: var(--teal);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .error-code {
+            color: transparent;
+            font-size: clamp(120px, 25vw, 320px);
+            font-weight: 800;
+            letter-spacing: -0.08em;
+            line-height: 0.72;
+            -webkit-text-stroke: 2px var(--teal);
+            text-shadow: 0 0 80px rgba(10, 145, 155, 0.18);
+        }
+
+        .error-title {
+            margin-top: 45px;
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .error-description {
+            max-width: 650px;
+            margin: 22px auto 0;
+            color: var(--soft-gray);
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .redirect-status {
+            margin-top: 16px;
+            color: #8f9295;
+            font-size: 14px;
+        }
+
+        .countdown {
+            color: var(--teal);
+            font-weight: 800;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 34px;
+            padding: 17px 34px;
+            border: 1px solid var(--teal);
+            border-radius: 999px;
+            background: var(--teal);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .home-button:hover,
+        .home-button:focus-visible {
+            background: var(--dark-teal);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .error-page {
+                padding: 60px 5%;
+            }
+
+            .error-code {
+                font-size: clamp(110px, 42vw, 190px);
+                -webkit-text-stroke-width: 1.5px;
+            }
+
+            .error-title {
+                margin-top: 36px;
+            }
+
+            .error-description {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .home-button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="error-page">
+        <div class="error-content">
+            <span class="error-label">Page not found</span>
+            <div class="error-code" aria-hidden="true">404</div>
+            <h1 class="error-title">This page has moved beyond reach.</h1>
+            <p class="error-description">
+                The page you requested does not exist or may have been moved. We’ll take you back to the MOBILISE
+                homepage.
+            </p>
+            <p class="redirect-status" aria-live="polite">
+                Redirecting home in <span class="countdown" id="countdown">5</span> seconds.
+            </p>
+            <a class="home-button" href="https://mobilise.agency/">Return home now</a>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            var secondsRemaining = 5;
+            var countdown = document.getElementById('countdown');
+
+            var timer = window.setInterval(function () {
+                secondsRemaining -= 1;
+
+                if (countdown) {
+                    countdown.textContent = Math.max(secondsRemaining, 0);
+                }
+
+                if (secondsRemaining <= 0) {
+                    window.clearInterval(timer);
+                    window.location.replace('https://mobilise.agency/');
+                }
+            }, 1000);
+        }());
+    </script>
+</body>
+
+</html>
