@@ -5,3 +5,6 @@ ErrorDocument 404 /404.html
 # Use the main homepage as the default directory document.
 DirectoryIndex index.html
 
+# Preserve backlinks and bookmarks after normalizing public URL slugs.
+Redirect 301 /Services/ https://mobilise.agency/services/
+Redirect 301 /About_us/ https://mobilise.agency/about-us/
