@@ -55,6 +55,14 @@ body {
     margin-top: 28px;
 }
 
+.blog-header .article-meta {
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
 .blog-image {
     width: 100%;
     aspect-ratio: 16 / 9;
@@ -73,6 +81,12 @@ body {
     font-size: 18px;
     line-height: 1.75;
     margin-bottom: 26px;
+}
+
+.blog-content h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    margin: 48px 0 18px;
 }
 
 .other-blogs {

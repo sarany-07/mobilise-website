@@ -102,7 +102,12 @@
 
 .footer-nav-left { text-align: left; }
 .footer-nav-right { text-align: right; }
-.footer-brand-center { text-align: center; }
+.footer-brand-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
 .location-block { margin-bottom: 20px; }
 
@@ -132,9 +137,17 @@
 }
 
 .footer-logo {
-    height: 35px;
-    margin: 0 auto 15px;
+    width: clamp(150px, 16vw, 210px);
+    height: auto;
+    margin: 0;
     display: block;
+    object-fit: contain;
+}
+
+.footer-logo-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    line-height: 0;
 }
 
 .footer-mission {
@@ -292,7 +305,9 @@
             </div>
 
             <div class="footer-brand-center">
-                <img src="__BASE__images/logo.webp" alt="MOBILISE" class="footer-logo">
+                <a href="__BASE__" class="footer-logo-link" aria-label="MOBILISE home">
+                    <img src="__BASE__images/mobilise_new_logo.png" alt="MOBILISE" class="footer-logo" width="1336" height="367" loading="lazy" decoding="async">
+                </a>
                 <p class="footer-mission">We bring clarity where there’s complexity and precision where it matters.</p>
             </div>
 
@@ -309,8 +324,8 @@
         <div class="meta-bottom">
             <p>Copyright © 2026 MOBILISE - All Rights Reserved.</p>
             <div class="meta-bottom-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms</a>
+                <a href="__BASE__privacy-policy/">Privacy Policy</a>
+                <a href="__BASE__terms/">Terms</a>
             </div>
         </div>
     </div>

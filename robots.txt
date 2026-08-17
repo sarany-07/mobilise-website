@@ -2,6 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /contact/option2/
 Disallow: /inside/ht.html
+Disallow: /*.zip$
 
 Sitemap: https://mobilise.agency/sitemap.xml
-

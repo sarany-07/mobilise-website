@@ -136,6 +136,19 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--black); c
 .card-inner h2 { font-size: 56px; font-weight: 800; margin-bottom: 20px; line-height: 1; }
 .card-inner p { font-size: 19.2px; max-width: 650px; line-height: 1.6; margin-bottom: 40px; }
 
+.service-points {
+    display: grid;
+    gap: 10px;
+    list-style-position: inside;
+    max-width: 720px;
+    padding: 0;
+}
+
+.service-points li {
+    font-size: 16px;
+    line-height: 1.45;
+}
+
 .btn-service {
     display: inline-block; padding: 15px 35px; border: 2px solid var(--black);
     text-decoration: none; color: var(--black); font-weight: 800; text-transform: uppercase; font-size: 13.6px;

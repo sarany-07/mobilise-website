@@ -26,6 +26,14 @@ Industry: Advertising and B2B marketing services
 - [Insights](https://mobilise.agency/blog/all/): B2B marketing and agency insights
 - [Careers](https://mobilise.agency/careers/): Current job categories and application links
 - [Contact](https://mobilise.agency/contact/): New-business enquiry form
+- [Privacy](https://mobilise.agency/privacy-policy/): How website enquiry data is handled
+- [Terms](https://mobilise.agency/terms/): Website terms of use
+
+## Featured insights
+
+- [Beyond the four-day week](https://mobilise.agency/blog/): Flexible work, clear ownership and disciplined delivery
+- [Dark social and attribution](https://mobilise.agency/blog/dark-social-attribution/): Private B2B buying conversations and measurement
+- [AI influencers and brand marketing](https://mobilise.agency/blog/ai-influencers-brand-marketing/): Creative control, transparency and trust
 
 ## Verified identity
 

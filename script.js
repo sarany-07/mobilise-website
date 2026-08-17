@@ -10,6 +10,7 @@ const State = {
     width: window.innerWidth,
     height: window.innerHeight
 };
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // --- Shared component loader (executes inline scripts after injection) ---
 function loadComponent(placeholderId, path) {
@@ -39,7 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initTunnelEffect();
     initTestimonials();
     initIndustryHover();
-    initLiquidLens();
+    if (!prefersReducedMotion) initInsightsPreview();
+    if (!prefersReducedMotion) initLiquidLens();
     initMapPortal();
     initMagneticText();
     loadComponent('navbar-placeholder');
@@ -85,7 +87,7 @@ function initGlobalTrackers() {
 
 
 // 1. Initialize Lenis (Smooth Scroll)
-if (typeof Lenis !== 'undefined') {
+if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
     const lenis = new Lenis();
     function raf(time) {
         lenis.raf(time);
@@ -102,6 +104,12 @@ function initLoader() {
     const texts = document.querySelectorAll('.intro-text');
 
     if (!wrapper || !overlay || texts.length === 0) return;
+
+    if (prefersReducedMotion) {
+        overlay.style.display = 'none';
+        document.body.classList.add('hero-ready');
+        return;
+    }
 
     let currentIndex = 0;
 
@@ -245,16 +253,20 @@ function initTestimonials() {
     setTimeout(() => testiItems[0].style.opacity = '1', 50);
 
     // Auto Slide
-    let autoSlide = setInterval(() => {
-        currentTesti = (currentTesti + 1) % testiItems.length;
-        updateStage(currentTesti);
-    }, 5000);
+    let autoSlide = null;
+    if (!prefersReducedMotion) {
+        autoSlide = setInterval(() => {
+            currentTesti = (currentTesti + 1) % testiItems.length;
+            updateStage(currentTesti);
+        }, 5000);
+    }
 
     // Pause on hover
     const stageContainer = document.querySelector('.stage-container');
     if (stageContainer) {
         stageContainer.addEventListener('mouseenter', () => clearInterval(autoSlide));
         stageContainer.addEventListener('mouseleave', () => {
+            if (prefersReducedMotion) return;
             autoSlide = setInterval(() => {
                 currentTesti = (currentTesti + 1) % testiItems.length;
                 updateStage(currentTesti);
@@ -398,7 +410,7 @@ function initMapPortal() {
 function initMagneticText() {
     const container = document.getElementById('magneticText');
     if (!container) return;
-    const isTouchOrMobile = window.matchMedia('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
+    const isTouchOrMobile = prefersReducedMotion || window.matchMedia('(max-width: 768px), (hover: none), (pointer: coarse)').matches;
 
     // Build DOM
     const textContent = "MOBILISE Makes Global B2B Interesting";
@@ -429,7 +441,7 @@ function initMagneticText() {
 
             const dx = State.mouse.x - charX;
             const dy = State.mouse.y - charY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+            const dist = Math.max(Math.sqrt(dx * dx + dy * dy), 0.001);
             const range = 300;
 
             let targetX = 0, targetY = 0, rot = 0, scale = 1;

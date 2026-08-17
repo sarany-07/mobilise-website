@@ -8,3 +8,36 @@ DirectoryIndex index.html
 # Preserve backlinks and bookmarks after normalizing public URL slugs.
 Redirect 301 /Services/ https://mobilise.agency/services/
 Redirect 301 /About_us/ https://mobilise.agency/about-us/
+
+# Preserve authority from the previous website when the static site replaces it.
+Redirect 301 /contact-us/ /contact/
+Redirect 301 /inside-mobilise/ /inside/
+Redirect 301 /landing-page/ /
+Redirect 301 /home-2/ /
+Redirect 301 /services/full-service-marketing-agency/ /services/#full-service-marketing
+Redirect 301 /services/design-and-development-company/ /services/#design-development
+Redirect 301 /services/sales-enablement-and-strategy/ /services/#sales-enablement
+Redirect 301 /services/marketing-sales-strategy-agency/ /services/#marketing-sales-strategy
+Redirect 301 /2025/03/dark-social-the-blind-spot-in-marketing-attribution/ /blog/dark-social-attribution/
+Redirect 301 /2025/03/beyond-the-four-day-week-why-flexibility-matters-more/ /blog/
+Redirect 301 /2024/05/ai-influencers-transforming-brand-marketing-strategies/ /blog/ai-influencers-brand-marketing/
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/ld+json application/xml image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 1 hour"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
