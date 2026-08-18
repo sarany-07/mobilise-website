@@ -23,12 +23,11 @@ function doPost(e) {
     const data = e.parameter;
 
     const name = String(data.Name || '').trim();
-    const brand = String(data.BrandName || '').trim();
-    const service = String(data.Service || '').trim();
     const email = String(data.Email || '').trim();
+    const comments = String(data.Comments || '').trim();
     const submissionDate = String(data.Date || '').trim();
 
-    if (!name || !brand || !service || !email) {
+    if (!name || !email || !comments) {
       throw new Error('All form fields are required.');
     }
 
@@ -43,13 +42,13 @@ function doPost(e) {
       throw new Error('Sheet tab not found: ' + SHEET_NAME);
     }
 
-    // Matches Sheet1 columns: Name | BrandName | Service | Email | Date
-    sheet.appendRow([name, brand, service, email, submissionDate]);
+    // Matches Sheet1 columns: Name | Email | Comments | Date
+    sheet.appendRow([name, email, comments, submissionDate]);
 
     // Send one notification email to all configured recipients.
     const recipients = RECIPIENT_EMAILS.join(',');
 
-    const subject = '[MOBILISE Website] New enquiry from ' + brand;
+    const subject = '[MOBILISE Website] New enquiry from ' + name;
 
     const htmlBody = `
       <table cellpadding="12" cellspacing="0" style="
@@ -60,9 +59,8 @@ function doPost(e) {
         font-family:Arial,sans-serif;
         color:#171717;">
         ${tableRow_('Name', name)}
-        ${tableRow_('Brand / Company', brand)}
-        ${tableRow_('Service', service)}
         ${tableRow_('Email', email)}
+        ${tableRow_('Comments', comments)}
         ${tableRow_('Submitted', submissionDate || submittedAt.toLocaleString())}
         <tr>
           <td colspan="2" style="
@@ -81,9 +79,8 @@ function doPost(e) {
       subject: subject,
       body:
         'Name: ' + name + '\n' +
-        'Brand: ' + brand + '\n' +
-        'Service: ' + service + '\n' +
         'Email: ' + email + '\n' +
+        'Comments: ' + comments + '\n' +
         'Date: ' + (submissionDate || submittedAt.toLocaleString()),
       htmlBody: htmlBody,
       name: 'MOBILISE Website',
@@ -102,9 +99,8 @@ function testDoPost() {
   const testEvent = {
     parameter: {
       Name: 'Test User',
-      BrandName: 'MOBILISE Test',
-      Service: 'Growth Marketing',
       Email: 'saran@mobilise.agency',
+      Comments: 'This is a test contact-form enquiry.',
       Date: '17/08/2026, 08:00:00 pm'
     }
   };
@@ -152,7 +148,7 @@ Sheet1
 Use this header row, matching your existing sheet:
 
 ```text
-Name | BrandName | Service | Email | Date
+Name | Email | Comments | Date
 ```
 
 Copy the spreadsheet ID from its URL:

@@ -1,13 +1,21 @@
-# MOBILISE website error handling
-# Route every missing URL (for example /new) to the branded 404 page.
-ErrorDocument 404 /404.html
-
-# Use the main homepage as the default directory document.
+# MOBILISE website routing
 DirectoryIndex index.html
 
+RewriteEngine On
+
 # Preserve backlinks and bookmarks after normalizing public URL slugs.
-Redirect 301 /Services/ https://mobilise.agency/services/
-Redirect 301 /About_us/ https://mobilise.agency/about-us/
+RewriteRule ^Services/?$ https://mobilise.agency/services/ [R=301,L]
+RewriteRule ^About_us/?$ https://mobilise.agency/about-us/ [R=301,L]
+
+# Route every nonexistent URL, such as /good, to the branded 404 page.
+# The rewrite is internal, so the incorrect URL remains visible while the
+# custom page displays its five-second homepage countdown.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.html [L]
+
+# Retain the standard Apache error handler as an additional fallback.
+ErrorDocument 404 /404.html
 
 # Preserve authority from the previous website when the static site replaces it.
 Redirect 301 /contact-us/ /contact/

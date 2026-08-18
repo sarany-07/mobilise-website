@@ -239,12 +239,12 @@ body {
 
 .field-group input {
     min-height: 54px;
-    padding: 4px 0 14px;
+    padding: 4px 0 4px 8px;
 }
 
 .field-group textarea {
     min-height: 135px;
-    padding: 8px 0 18px;
+    padding: 8px 0 18px 8px;
     resize: vertical;
 }
 

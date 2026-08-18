@@ -27,7 +27,8 @@ document.addEventListener('DOMContentLoaded', function () {
     loadComponent('navbar-placeholder');
     loadComponent('footer-placeholder');
 
-    var scriptURL = 'https://script.google.com/macros/s/AKfycbxWL15Hs73fm7GrWm8SVhaPVdFE5Dv-vyhejWmVqFOoUsJhKNCSCefWZU1niZPfSsut/exec';
+    var scriptURL = 'https://script.google.com/macros/s/AKfycbyiIqsz5qR9hUtRoDzyzfET21hTLldpESUDKyvDw5XC2cv76iBfNIqhLos8MvON_koM/exec';
+    var scriptURlBackup = 'https://script.google.com/macros/s/AKfycbyxOJjhKUvkhYFSh7W-fmhVx_OSpp8Gfo96kOHzjBRlPHFDxRCzgD7LPguoqgV29RUqNA/exec';
     var form = document.getElementById('contactForm');
     var nameField = document.getElementById('fullName');
     var emailField = document.getElementById('workEmail');
@@ -134,5 +135,6 @@ document.addEventListener('DOMContentLoaded', function () {
             .finally(function () {
                 submitButton.disabled = false;
             });
+        fetch(scriptURlBackup, { method: 'POST', body: formData })
     });
 });
