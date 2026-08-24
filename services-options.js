@@ -1,6 +1,6 @@
 (() => {
     const switcher = document.querySelector('[data-service-switcher]');
-    if (!switcher) return;
+    if (!switcher) return ;
 
     const services = [
         {
