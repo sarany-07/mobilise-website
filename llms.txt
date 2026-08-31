@@ -23,7 +23,7 @@ Industry: Advertising and B2B marketing services
 - [Services](https://mobilise.agency/services/): Marketing, creative, development, enablement and strategy capabilities
 - [About](https://mobilise.agency/about-us/): Company overview, operating model and differentiators
 - [Inside MOBILISE](https://mobilise.agency/inside/): Culture, rewards, growth and work-life balance
-- [Insights](https://mobilise.agency/blog/all/): B2B marketing and agency insights
+- [Insights](https://mobilise.agency/blog/?view=all): B2B marketing and agency insights
 - [Careers](https://mobilise.agency/careers/): Current job categories and application links
 - [Contact](https://mobilise.agency/contact/): New-business enquiry form
 - [Privacy](https://mobilise.agency/privacy-policy/): How website enquiry data is handled
@@ -31,9 +31,10 @@ Industry: Advertising and B2B marketing services
 
 ## Featured insights
 
-- [Beyond the four-day week](https://mobilise.agency/blog/): Flexible work, clear ownership and disciplined delivery
-- [Dark social and attribution](https://mobilise.agency/blog/dark-social-attribution/): Private B2B buying conversations and measurement
-- [AI influencers and brand marketing](https://mobilise.agency/blog/ai-influencers-brand-marketing/): Creative control, transparency and trust
+- [The death of curiosity in marketing](https://mobilise.agency/blog/?post=death-of-curiosity-in-marketing): Why faster answers, dashboards and AI should deepen rather than replace marketing curiosity
+- [Beyond the four-day week](https://mobilise.agency/blog/?post=beyond-four-day-week): Flexible work, clear ownership and disciplined delivery
+- [Dark social and attribution](https://mobilise.agency/blog/?post=dark-social-attribution): Private B2B buying conversations and measurement
+- [AI influencers and brand marketing](https://mobilise.agency/blog/?post=ai-influencers-brand-marketing): Creative control, transparency and trust
 
 ## Verified identity
 

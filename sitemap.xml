@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mobilise.agency/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://mobilise.agency/about-us/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -25,25 +25,31 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mobilise.agency/blog/all/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://mobilise.agency/blog/?view=all</loc>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mobilise.agency/blog/</loc>
+    <loc>https://mobilise.agency/blog/?post=death-of-curiosity-in-marketing</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mobilise.agency/blog/?post=beyond-four-day-week</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mobilise.agency/blog/dark-social-attribution/</loc>
+    <loc>https://mobilise.agency/blog/?post=dark-social-attribution</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://mobilise.agency/blog/ai-influencers-brand-marketing/</loc>
+    <loc>https://mobilise.agency/blog/?post=ai-influencers-brand-marketing</loc>
     <lastmod>2026-08-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>

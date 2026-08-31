@@ -21,11 +21,11 @@
             '<div class="file-nav__bar">',
             '<a class="file-nav__logo" href="' + basePath + 'index.html"><img src="' + basePath + 'images/mobilise_new_logo.png" alt="MOBILISE home" width="1336" height="367"></a>',
             '<div class="file-nav__links">',
-            '<a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'inside/index.html">Inside</a><a href="' + basePath + 'blog/all/index.html">Blogs</a><a href="' + basePath + 'careers/index.html">Careers</a><a class="file-nav__contact" href="' + basePath + 'contact/index.html">Contact us</a>',
+            '<a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'inside/index.html">Inside</a><a href="' + basePath + 'blog/index.html?view=all">Blogs</a><a href="' + basePath + 'careers/index.html">Careers</a><a class="file-nav__contact" href="' + basePath + 'contact/index.html">Contact us</a>',
             '</div>',
             '<button class="file-nav__toggle" type="button" aria-expanded="false" aria-controls="fileMobileNav">Menu</button>',
             '</div>',
-            '<div class="file-nav__mobile" id="fileMobileNav"><a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'inside/index.html">Inside</a><a href="' + basePath + 'blog/all/index.html">Blogs</a><a href="' + basePath + 'careers/index.html">Careers</a><a href="' + basePath + 'contact/index.html">Contact us</a></div>',
+            '<div class="file-nav__mobile" id="fileMobileNav"><a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'inside/index.html">Inside</a><a href="' + basePath + 'blog/index.html?view=all">Blogs</a><a href="' + basePath + 'careers/index.html">Careers</a><a href="' + basePath + 'contact/index.html">Contact us</a></div>',
             '</nav>'
         ].join('');
 
@@ -43,7 +43,7 @@
             '<footer class="file-footer">',
             '<div class="file-footer__grid">',
             '<div class="file-footer__brand"><a class="file-footer__logo" href="' + basePath + 'index.html" aria-label="MOBILISE home"><img src="' + basePath + 'images/mobilise_new_logo.png" alt="MOBILISE" width="1336" height="367"></a><p>We bring clarity where there’s complexity and precision where it matters.</p></div>',
-            '<div><h2>Explore</h2><a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'blog/all/index.html">Insights</a><a href="' + basePath + 'careers/index.html">Careers</a></div>',
+            '<div><h2>Explore</h2><a href="' + basePath + 'services/index.html">Services</a><a href="' + basePath + 'about-us/index.html">About</a><a href="' + basePath + 'blog/index.html?view=all">Insights</a><a href="' + basePath + 'careers/index.html">Careers</a></div>',
             '<div><h2>Connect</h2><a href="' + basePath + 'contact/index.html">Contact us</a><a href="https://www.linkedin.com/company/mobiliseinc/">LinkedIn</a></div>',
             '</div>',
             '<div class="file-footer__meta"><p>Copyright © 2026 MOBILISE. All rights reserved.</p><div><a href="' + basePath + 'privacy-policy/index.html">Privacy policy</a><a href="' + basePath + 'terms/index.html">Terms</a></div></div>',
